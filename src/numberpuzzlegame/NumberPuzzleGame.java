@@ -6,6 +6,7 @@ import java.awt.*;
 import model.PapanPuzzle;
 import model.Skor;
 import permainan.PengaturPermainan;
+import model.LevelKesulitan;
 
 public class NumberPuzzleGame {
 
@@ -14,16 +15,19 @@ public class NumberPuzzleGame {
     private static PapanPuzzle papan;
     private static Skor skor;
     private static PengaturPermainan pengatur;
+    private static LevelKesulitan levelAktif;
 
     public static void main(String[] args) {
 
         SwingUtilities.invokeLater(() -> {
 
+            levelAktif = LevelKesulitan.mudah();
+
             papan = new PapanPuzzle();
             skor = new Skor();
             pengatur = new PengaturPermainan(papan, skor);
 
-            papan.acakPapan(100);
+            papan.acakPapan(levelAktif.getJumlahAngkaAcak());
 
             JFrame jendela = new JFrame("Number Puzzle Game");
             jendela.setSize(500, 550);
@@ -72,29 +76,55 @@ public class NumberPuzzleGame {
 
             jendela.add(panelPapan, BorderLayout.CENTER);
             JPanel panelTombol = new JPanel();
+            JComboBox<String> pilihanLevel = new JComboBox<>(
+        new String[]{"Mudah", "Sedang", "Sulit"}
+);
 
+            pilihanLevel.addActionListener(e -> {
+                String pilihan = (String) pilihanLevel.getSelectedItem();
+
+                switch (pilihan) {
+                    case "Mudah":
+                        levelAktif = LevelKesulitan.mudah();
+                        break;
+
+                    case "Sedang":
+                        levelAktif = LevelKesulitan.sedang();
+                        break;
+
+                    case "Sulit":
+                        levelAktif = LevelKesulitan.sulit();
+                        break;
+                }
+            });
             JButton tombolAcak = new JButton("Acak");
             JButton tombolUlang = new JButton("Mulai Ulang");
+            
             tombolUlang.addActionListener(e -> {
             papan = new PapanPuzzle();
+
+            papan.acakPapan(levelAktif.getJumlahAngkaAcak());
+
             skor = new Skor();
             pengatur = new PengaturPermainan(papan, skor);
+
             perbaruiPapan();
         });
             tombolAcak.addActionListener(e -> {
-            papan.acakPapan(100);
+            papan.acakPapan(levelAktif.getJumlahAngkaAcak());
+
             skor = new Skor();
             pengatur = new PengaturPermainan(papan, skor);
+
             perbaruiPapan();
         });
-            
                     panelTombol.add(tombolAcak);
             panelTombol.add(tombolUlang);
 
             jendela.add(panelTombol, BorderLayout.SOUTH);
 
             labelLangkah = new JLabel("Jumlah langkah: 0");
-
+            panelTombol.add(pilihanLevel);
             panelTombol.add(tombolAcak);
             panelTombol.add(tombolUlang);
             panelTombol.add(labelLangkah);
