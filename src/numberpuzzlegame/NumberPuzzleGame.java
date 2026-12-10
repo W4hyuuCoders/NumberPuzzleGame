@@ -71,11 +71,35 @@ public class NumberPuzzleGame {
             }
 
             jendela.add(panelPapan, BorderLayout.CENTER);
+            JPanel panelTombol = new JPanel();
+
+            JButton tombolAcak = new JButton("Acak");
+            JButton tombolUlang = new JButton("Mulai Ulang");
+            tombolUlang.addActionListener(e -> {
+            papan = new PapanPuzzle();
+            skor = new Skor();
+            pengatur = new PengaturPermainan(papan, skor);
+            perbaruiPapan();
+        });
+            tombolAcak.addActionListener(e -> {
+            papan.acakPapan(100);
+            skor = new Skor();
+            pengatur = new PengaturPermainan(papan, skor);
+            perbaruiPapan();
+        });
+            
+                    panelTombol.add(tombolAcak);
+            panelTombol.add(tombolUlang);
+
+            jendela.add(panelTombol, BorderLayout.SOUTH);
 
             labelLangkah = new JLabel("Jumlah langkah: 0");
-            labelLangkah.setHorizontalAlignment(SwingConstants.CENTER);
-            jendela.add(labelLangkah, BorderLayout.SOUTH);
 
+            panelTombol.add(tombolAcak);
+            panelTombol.add(tombolUlang);
+            panelTombol.add(labelLangkah);
+
+            jendela.add(panelTombol, BorderLayout.SOUTH);
             perbaruiPapan();
 
             jendela.setVisible(true);
