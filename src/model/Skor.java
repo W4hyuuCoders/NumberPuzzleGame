@@ -48,4 +48,23 @@ public class Skor {
     public int getNilaiAkhir() {
         return nilaiAkhir;
     }
+    
+/**
+ * Memulihkan data skor dari penyimpanan.
+ */
+public void muatData(int jumlahLangkah, int waktuDetik,
+                     int nilaiAkhir) {
+
+    if (jumlahLangkah < 0 || waktuDetik < 0
+            || nilaiAkhir < 0) {
+        throw new IllegalArgumentException(
+            "Data skor tidak valid."
+        );
+    }
+
+    this.jumlahLangkah = jumlahLangkah;
+    this.waktuDetik = waktuDetik;
+    this.nilaiAkhir = nilaiAkhir;
+}
+
 }

@@ -37,4 +37,18 @@ public class Pemain {
             skorTertinggi = skor;
         }
     }
+    
+/**
+ * Memulihkan skor tertinggi pemain.
+ */
+public void aturSkorTertinggi(int skor) {
+    if (skor < 0) {
+        throw new IllegalArgumentException(
+            "Skor tertinggi tidak boleh negatif."
+        );
+    }
+
+    this.skorTertinggi = skor;
+}
+
 }
