@@ -12,12 +12,31 @@ import model.PengelolaSimpanan;
 import permainan.PengaturPermainan;
 
 public class NumberPuzzleGame {
+        // TEMA WARNA NUMBER PUZZLE GAME
+    private static final Color WARNA_BACKGROUND =
+            new Color(15, 23, 42);
+
+    private static final Color WARNA_PANEL =
+            new Color(30, 41, 59);
+
+    private static final Color WARNA_UNGU =
+            new Color(124, 58, 237);
+
+    private static final Color WARNA_BIRU =
+            new Color(59, 130, 246);
+
+    private static final Color WARNA_TEKST =
+            new Color(241, 245, 249);
+
+    private static final Color WARNA_KOSONG =
+            new Color(51, 65, 85);
 
     private static JButton[] tombol = new JButton[16];
 
     private static JLabel labelLangkah;
     private static JLabel labelWaktu;
-
+    private static JLabel labelSkor;
+    
     private static JComboBox<String> pilihanLevel;
 
     private static PapanPuzzle papan;
@@ -52,7 +71,8 @@ public class NumberPuzzleGame {
 
             JFrame jendela = new JFrame("Number Puzzle Game");
 
-            jendela.setSize(500, 550);
+            jendela.setSize(650, 700);
+            jendela.getContentPane().setBackground(WARNA_BACKGROUND);
             jendela.setDefaultCloseOperation(
                     JFrame.EXIT_ON_CLOSE
             );
@@ -68,7 +88,11 @@ public class NumberPuzzleGame {
             );
 
             judul.setFont(
-                    new Font("Arial", Font.BOLD, 24)
+        new Font("Arial", Font.BOLD, 28)
+            );
+            judul.setForeground(WARNA_TEKST);
+            judul.setBorder(
+                    BorderFactory.createEmptyBorder(20, 10, 10, 10)
             );
 
             labelWaktu = new JLabel(
@@ -77,13 +101,15 @@ public class NumberPuzzleGame {
             );
 
             labelWaktu.setFont(
-                    new Font("Arial", Font.BOLD, 18)
+        new Font("Arial", Font.BOLD, 20)
             );
+            labelWaktu.setForeground(WARNA_BIRU);
 
             JPanel panelAtas = new JPanel(
                     new GridLayout(2, 1)
             );
 
+            panelAtas.setBackground(WARNA_BACKGROUND);
             panelAtas.add(judul);
             panelAtas.add(labelWaktu);
 
@@ -97,6 +123,7 @@ public class NumberPuzzleGame {
                     new GridLayout(4, 4, 5, 5)
             );
 
+            panelPapan.setBackground(WARNA_BACKGROUND);
             panelPapan.setBorder(
                     BorderFactory.createEmptyBorder(
                             15, 15, 15, 15
@@ -110,8 +137,14 @@ public class NumberPuzzleGame {
                 tombol[i] = new JButton();
 
                 tombol[i].setFont(
-                        new Font("Arial", Font.BOLD, 28)
+                        new Font("Arial", Font.BOLD, 30)
                 );
+
+                tombol[i].setForeground(WARNA_TEKST);
+                tombol[i].setBackground(WARNA_UNGU);
+                tombol[i].setFocusPainted(false);
+                tombol[i].setBorderPainted(false);
+                tombol[i].setOpaque(true);
 
                 tombol[i].addActionListener(e -> {
 
@@ -151,8 +184,11 @@ public class NumberPuzzleGame {
             );
 
             // PANEL TOMBOL
-            JPanel panelTombol = new JPanel();
+            JPanel panelTombol = new JPanel(
+        new BorderLayout(5, 5)
+        );
 
+        panelTombol.setBackground(WARNA_PANEL);
             pilihanLevel = new JComboBox<>(
                     new String[]{
                         "Mudah",
@@ -160,28 +196,39 @@ public class NumberPuzzleGame {
                         "Sulit"
                     }
             );
+            // DESAIN PILIHAN LEVEL
+                pilihanLevel.setFont(
+                        new Font("Arial", Font.BOLD, 14)
+                );
 
-            pilihanLevel.addActionListener(e -> {
+                pilihanLevel.setForeground(WARNA_TEKST);
+                pilihanLevel.setBackground(WARNA_PANEL);
+                pilihanLevel.setBorder(
+                        BorderFactory.createEmptyBorder(5, 5, 5, 5)
+                );
+                    pilihanLevel.addActionListener(e -> {
 
-                String pilihan =
-                        (String) pilihanLevel.getSelectedItem();
+            String pilihan =
+                    (String) pilihanLevel.getSelectedItem();
 
-                switch (pilihan) {
+            switch (pilihan) {
 
-                    case "Mudah":
-                        levelAktif = LevelKesulitan.mudah();
-                        break;
+                case "Mudah":
+                    levelAktif = LevelKesulitan.mudah();
+                    break;
 
-                    case "Sedang":
-                        levelAktif = LevelKesulitan.sedang();
-                        break;
+                case "Sedang":
+                    levelAktif = LevelKesulitan.sedang();
+                    break;
 
-                    case "Sulit":
-                        levelAktif = LevelKesulitan.sulit();
-                        break;
-                }
-            });
+                case "Sulit":
+                    levelAktif = LevelKesulitan.sulit();
+                    break;
+            }
 
+                    // Mengatur ulang waktu sesuai level yang dipilih
+                    mulaiTimer();
+                });
             JButton tombolAcak = new JButton("Acak");
 
             JButton tombolUlang =
@@ -192,6 +239,22 @@ public class NumberPuzzleGame {
 
             JButton tombolMuat =
                     new JButton("Muat");
+            // DESAIN TOMBOL MODERN
+            JButton[] daftarTombol = {
+                tombolAcak,
+                tombolUlang,
+                tombolSimpan,
+                tombolMuat
+            };
+
+            for (JButton tombol : daftarTombol) {
+                tombol.setFont(new Font("Arial", Font.BOLD, 14));
+                tombol.setForeground(WARNA_TEKST);
+                tombol.setBackground(WARNA_BIRU);
+                tombol.setFocusPainted(false);
+                tombol.setBorderPainted(false);
+                tombol.setOpaque(true);
+            }
 
             // AKSI TOMBOL ACAK
             tombolAcak.addActionListener(e -> {
@@ -256,14 +319,43 @@ public class NumberPuzzleGame {
             labelLangkah = new JLabel(
                     "Jumlah langkah: 0"
             );
+            labelSkor = new JLabel("Skor: 10000");
 
-            panelTombol.add(pilihanLevel);
-            panelTombol.add(tombolAcak);
-            panelTombol.add(tombolUlang);
-            panelTombol.add(tombolSimpan);
-            panelTombol.add(tombolMuat);
-            panelTombol.add(labelLangkah);
+        labelSkor.setFont(
+                new Font("Arial", Font.BOLD, 16)
+        );
 
+        labelSkor.setForeground(WARNA_BIRU);
+            labelLangkah.setFont(
+        new Font("Arial", Font.BOLD, 16)
+            );
+            labelLangkah.setForeground(WARNA_TEKST);
+            // PANEL TOMBOL
+            JPanel panelAksi = new JPanel(
+            new GridLayout(1, 5, 5, 0)
+        );
+
+            panelAksi.setBackground(WARNA_PANEL);
+
+            panelAksi.add(pilihanLevel);
+            panelAksi.add(tombolAcak);
+            panelAksi.add(tombolUlang);
+            panelAksi.add(tombolSimpan);
+            panelAksi.add(tombolMuat);
+
+            // PANEL INFORMASI
+            JPanel panelInformasi = new JPanel(
+                    new FlowLayout(FlowLayout.CENTER, 20, 5)
+            );
+
+            panelInformasi.setBackground(WARNA_PANEL);
+
+            panelInformasi.add(labelLangkah);
+            panelInformasi.add(labelSkor);
+
+            // SUSUN PANEL
+            panelTombol.add(panelInformasi, BorderLayout.NORTH);
+            panelTombol.add(panelAksi, BorderLayout.SOUTH);
             jendela.add(
                     panelTombol,
                     BorderLayout.SOUTH
@@ -301,11 +393,17 @@ public class NumberPuzzleGame {
             sisaWaktu--;
 
             skor.aturWaktu(
-                    levelAktif.getBatasWaktuDetik()
-                    - sisaWaktu
-            );
+        levelAktif.getBatasWaktuDetik()
+        - sisaWaktu
+);
 
-            perbaruiLabelWaktu();
+        skor.hitungSkor();
+
+        labelSkor.setText(
+                "Skor: " + skor.getNilaiAkhir()
+        );
+
+        perbaruiLabelWaktu();
 
             if (sisaWaktu <= 0) {
 
@@ -408,10 +506,12 @@ public class NumberPuzzleGame {
 
             if (nilai == 0) {
                 tombol[i].setText("");
+                tombol[i].setBackground(WARNA_KOSONG);
             } else {
                 tombol[i].setText(
                         String.valueOf(nilai)
                 );
+                tombol[i].setBackground(WARNA_UNGU);
             }
         }
 
@@ -419,7 +519,17 @@ public class NumberPuzzleGame {
                 "Jumlah langkah: "
                 + skor.getJumlahLangkah()
         );
+        skor.aturWaktu(
+        levelAktif.getBatasWaktuDetik() - sisaWaktu
+        );
+
+        skor.hitungSkor();
+
+        labelSkor.setText(
+                "Skor: " + skor.getNilaiAkhir()
+        );
     }
+    
 
     // MENYIMPAN PERMAINAN
     private static void simpanPermainan() {
