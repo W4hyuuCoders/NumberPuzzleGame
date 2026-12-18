@@ -12,7 +12,8 @@ import model.PengelolaSimpanan;
 import permainan.PengaturPermainan;
 
 public class NumberPuzzleGame {
-        // TEMA WARNA NUMBER PUZZLE GAME
+
+    // TEMA WARNA NUMBER PUZZLE GAME
     private static final Color WARNA_BACKGROUND =
             new Color(15, 23, 42);
 
@@ -36,7 +37,7 @@ public class NumberPuzzleGame {
     private static JLabel labelLangkah;
     private static JLabel labelWaktu;
     private static JLabel labelSkor;
-    
+
     private static JComboBox<String> pilihanLevel;
 
     private static PapanPuzzle papan;
@@ -54,13 +55,14 @@ public class NumberPuzzleGame {
 
     private static final String FILE_SIMPANAN =
             "simpan_permainan.txt";
-    // Pengaturan perpindahan halaman
-        private static CardLayout pengaturTampilan;
-        private static JPanel panelUtama;
 
-        private static final String HALAMAN_COVER = "COVER";
-        private static final String HALAMAN_LEVEL = "LEVEL";
-        private static final String HALAMAN_GAME = "GAME";
+    // PENGATUR PERPINDAHAN HALAMAN
+    private static CardLayout pengaturTampilan;
+    private static JPanel panelUtama;
+
+    private static final String HALAMAN_COVER = "COVER";
+    private static final String HALAMAN_LEVEL = "LEVEL";
+    private static final String HALAMAN_GAME = "GAME";
 
     public static void main(String[] args) {
 
@@ -80,217 +82,232 @@ public class NumberPuzzleGame {
 
             jendela.setSize(650, 700);
             jendela.getContentPane().setBackground(WARNA_BACKGROUND);
-            jendela.setDefaultCloseOperation(
-                    JFrame.EXIT_ON_CLOSE
-            );
+            jendela.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
             jendela.setLocationRelativeTo(null);
-           // PENGATUR HALAMAN
-pengaturTampilan = new CardLayout();
-panelUtama = new JPanel(pengaturTampilan);
 
-JPanel panelGame = new JPanel(
-        new BorderLayout(10, 10)
-);
+            // PENGATUR HALAMAN
+            pengaturTampilan = new CardLayout();
+            panelUtama = new JPanel(pengaturTampilan);
 
-panelGame.setBackground(WARNA_BACKGROUND);
-
-
-
-// HALAMAN COVER
-JPanel panelCover = new JPanel(null);
-
-panelCover.setBackground(WARNA_BACKGROUND);
-panelCover.setPreferredSize(new Dimension(650, 650));
-
-// MEMANGGIL GAMBAR COVER
-ImageIcon gambarAsli = new ImageIcon(
-        NumberPuzzleGame.class.getResource("numberpuzzle_cover.png")
-);
-
-Image gambarCover = gambarAsli.getImage().getScaledInstance(
-        650, 650, Image.SCALE_SMOOTH
-);
-
-JLabel labelCover = new JLabel(
-        new ImageIcon(gambarCover)
-);
-
-labelCover.setBounds(0, 0, 650, 650);
-
-// MEMASANG GAMBAR
-panelCover.add(labelCover);
-
-
-// AREA PLAY LANGSUNG DIKLIK PADA GAMBAR
-labelCover.setCursor(
-        new Cursor(Cursor.HAND_CURSOR)
-);
-
-labelCover.addMouseListener(
-        new java.awt.event.MouseAdapter() {
-
-    @Override
-    public void mouseClicked(
-            java.awt.event.MouseEvent e) {
-
-        int x = e.getX();
-        int y = e.getY();
-
-        // AREA TULISAN PLAY DI TENGAH SKATEBOARD
-        if (x >= 210 && x <= 440
-                && y >= 385 && y <= 490) {
-
-            pengaturTampilan.show(
-                    panelUtama,
-                    HALAMAN_LEVEL
+            JPanel panelGame = new JPanel(
+                    new BorderLayout(10, 10)
             );
-        }
-    }
-});
 
+            panelGame.setBackground(WARNA_BACKGROUND);
 
+            // =====================================
+            // HALAMAN COVER
+            // =====================================
 
+            JPanel panelCover = new JPanel(null);
 
-// HALAMAN PILIH LEVEL
-JPanel panelLevel = new JPanel(
-        new GridLayout(6, 1, 10, 10)
-);
+            panelCover.setBackground(WARNA_BACKGROUND);
+            panelCover.setPreferredSize(new Dimension(650, 650));
 
-panelLevel.setBackground(WARNA_BACKGROUND);
-panelLevel.setBorder(
-        BorderFactory.createEmptyBorder(100, 80, 100, 80)
-);
+            ImageIcon gambarAsli = new ImageIcon(
+                    NumberPuzzleGame.class.getResource(
+                            "numberpuzzle_cover.png"
+                    )
+            );
 
-JLabel judulLevel = new JLabel(
-        "PILIH LEVEL PERMAINAN",
-        SwingConstants.CENTER
-);
+            Image gambarCover = gambarAsli.getImage()
+                    .getScaledInstance(
+                            650,
+                            650,
+                            Image.SCALE_SMOOTH
+                    );
 
-judulLevel.setFont(
-        new Font("Arial", Font.BOLD, 25)
-);
-judulLevel.setForeground(WARNA_TEKST);
+            JLabel labelCover = new JLabel(
+                    new ImageIcon(gambarCover)
+            );
 
-// PILIHAN MUDAH
-JRadioButton levelMudah = new JRadioButton("MUDAH");
-levelMudah.setSelected(true);
-levelMudah.setBackground(
-        new Color(22, 163, 74)
-);
+            labelCover.setBounds(0, 0, 650, 650);
+            panelCover.add(labelCover);
 
-// PILIHAN SEDANG
-JRadioButton levelSedang = new JRadioButton("SEDANG");
+            labelCover.setCursor(
+                    new Cursor(Cursor.HAND_CURSOR)
+            );
 
-// PILIHAN SULIT
-JRadioButton levelSulit = new JRadioButton("SULIT");
+            labelCover.addMouseListener(
+                    new java.awt.event.MouseAdapter() {
 
-// KELOMPOK PILIHAN LEVEL
-ButtonGroup grupLevel = new ButtonGroup();
+                @Override
+                public void mouseClicked(
+                        java.awt.event.MouseEvent e) {
 
-grupLevel.add(levelMudah);
-grupLevel.add(levelSedang);
-grupLevel.add(levelSulit);
+                    int x = e.getX();
+                    int y = e.getY();
 
+                    if (x >= 210 && x <= 440
+                            && y >= 385 && y <= 490) {
 
- // DESAIN PILIHAN LEVEL
-JRadioButton[] daftarLevel = {
-    levelMudah,
-    levelSedang,
-    levelSulit
-};
+                        pengaturTampilan.show(
+                                panelUtama,
+                                HALAMAN_LEVEL
+                        );
+                    }
+                }
+            });
 
-for (JRadioButton pilihan : daftarLevel) {
+            // =====================================
+            // HALAMAN PILIH LEVEL
+            // =====================================
 
-    pilihan.setFont(
-            new Font("Arial", Font.BOLD, 18)
-    );
+            JPanel panelLevel = new JPanel(
+                    new GridLayout(6, 1, 10, 10)
+            );
 
-    pilihan.setForeground(WARNA_TEKST);
-    pilihan.setBackground(WARNA_PANEL);
-    pilihan.setFocusPainted(false);
+            panelLevel.setBackground(WARNA_BACKGROUND);
 
-    // TULISAN DI TENGAH
-    pilihan.setHorizontalAlignment(
-            SwingConstants.CENTER
-    );
+            panelLevel.setBorder(
+                    BorderFactory.createEmptyBorder(
+                            100, 80, 100, 80
+                    )
+            );
 
-    pilihan.setHorizontalTextPosition(
-            SwingConstants.CENTER
-    );
+            JLabel judulLevel = new JLabel(
+                    "PILIH LEVEL PERMAINAN",
+                    SwingConstants.CENTER
+            );
 
-    // JARAK DALAM KOTAK
-    pilihan.setBorder(
-            BorderFactory.createEmptyBorder(8, 10, 8, 10)
-    );
+            judulLevel.setFont(
+                    new Font("Arial", Font.BOLD, 25)
+            );
 
-    pilihan.setPreferredSize(
-            new Dimension(220, 48)
-    );
+            judulLevel.setForeground(WARNA_TEKST);
 
-    pilihan.setOpaque(true);
-    // EFEK WARNA SAAT LEVEL DIPILIH
-pilihan.addActionListener(e -> {
+            JRadioButton levelMudah =
+                    new JRadioButton("MUDAH");
 
-    // RESET WARNA SEMUA LEVEL
-    levelMudah.setBackground(WARNA_PANEL);
-    levelSedang.setBackground(WARNA_PANEL);
-    levelSulit.setBackground(WARNA_PANEL);
+            JRadioButton levelSedang =
+                    new JRadioButton("SEDANG");
 
-    // WARNA LEVEL YANG DIPILIH
-    if (levelMudah.isSelected()) {
-        levelMudah.setBackground(
-                new Color(22, 163, 74)
-        );
+            JRadioButton levelSulit =
+                    new JRadioButton("SULIT");
 
-    } else if (levelSedang.isSelected()) {
-        levelSedang.setBackground(
-                WARNA_BIRU
-        );
+            levelMudah.setSelected(true);
 
-    } else if (levelSulit.isSelected()) {
-        levelSulit.setBackground(
-                new Color(220, 38, 38)
-        );
-    }
-});
-}
+            ButtonGroup grupLevel = new ButtonGroup();
 
-// TOMBOL MULAI
-JButton tombolMulai = new JButton("MULAI PERMAINAN");
+            grupLevel.add(levelMudah);
+            grupLevel.add(levelSedang);
+            grupLevel.add(levelSulit);
 
-tombolMulai.setFont(
-        new Font("Arial", Font.BOLD, 18)
-);
-tombolMulai.setForeground(WARNA_TEKST);
-tombolMulai.setBackground(WARNA_UNGU);
-tombolMulai.setFocusPainted(false);
+            // DESAIN PILIHAN LEVEL
+            JRadioButton[] daftarLevel = {
+                levelMudah,
+                levelSedang,
+                levelSulit
+            };
 
-// MASUKKAN KOMPONEN KE HALAMAN LEVEL
-panelLevel.add(judulLevel);
-panelLevel.add(levelMudah);
-panelLevel.add(levelSedang);
-panelLevel.add(levelSulit);
-panelLevel.add(tombolMulai);
+            for (JRadioButton pilihan : daftarLevel) {
 
+                pilihan.setFont(
+                        new Font("Arial", Font.BOLD, 18)
+                );
 
-// MASUKKAN HALAMAN KE PANEL UTAMA
-panelUtama.add(panelCover, HALAMAN_COVER);
-panelUtama.add(panelLevel, HALAMAN_LEVEL);
-panelUtama.add(panelGame, HALAMAN_GAME);
+                pilihan.setForeground(WARNA_TEKST);
+                pilihan.setBackground(WARNA_PANEL);
+                pilihan.setFocusPainted(false);
 
-jendela.add(panelUtama);
-            // JUDUL DAN TIMER
+                pilihan.setHorizontalAlignment(
+                        SwingConstants.CENTER
+                );
+
+                pilihan.setHorizontalTextPosition(
+                        SwingConstants.CENTER
+                );
+
+                pilihan.setBorder(
+                        BorderFactory.createEmptyBorder(
+                                8, 10, 8, 10
+                        )
+                );
+
+                pilihan.setPreferredSize(
+                        new Dimension(220, 48)
+                );
+
+                pilihan.setOpaque(true);
+
+                // EFEK WARNA SAAT LEVEL DIPILIH
+                pilihan.addActionListener(e -> {
+
+                    levelMudah.setBackground(WARNA_PANEL);
+                    levelSedang.setBackground(WARNA_PANEL);
+                    levelSulit.setBackground(WARNA_PANEL);
+
+                    if (levelMudah.isSelected()) {
+
+                        levelMudah.setBackground(
+                                new Color(22, 163, 74)
+                        );
+
+                    } else if (levelSedang.isSelected()) {
+
+                        levelSedang.setBackground(
+                                WARNA_BIRU
+                        );
+
+                    } else if (levelSulit.isSelected()) {
+
+                        levelSulit.setBackground(
+                                new Color(220, 38, 38)
+                        );
+                    }
+                });
+            }
+
+            // WARNA AWAL LEVEL MUDAH
+            levelMudah.setBackground(
+                    new Color(22, 163, 74)
+            );
+
+            // TOMBOL MULAI
+            JButton tombolMulai =
+                    new JButton("MULAI PERMAINAN");
+
+            tombolMulai.setFont(
+                    new Font("Arial", Font.BOLD, 18)
+            );
+
+            tombolMulai.setForeground(WARNA_TEKST);
+            tombolMulai.setBackground(WARNA_UNGU);
+            tombolMulai.setFocusPainted(false);
+
+            // MASUKKAN KOMPONEN KE HALAMAN LEVEL
+            panelLevel.add(judulLevel);
+            panelLevel.add(levelMudah);
+            panelLevel.add(levelSedang);
+            panelLevel.add(levelSulit);
+            panelLevel.add(tombolMulai);
+
+            // MASUKKAN HALAMAN KE PANEL UTAMA
+            panelUtama.add(panelCover, HALAMAN_COVER);
+            panelUtama.add(panelLevel, HALAMAN_LEVEL);
+            panelUtama.add(panelGame, HALAMAN_GAME);
+
+            jendela.add(panelUtama);
+
+            // =====================================
+            // BAGIAN ATAS HALAMAN GAME
+            // =====================================
+
             JLabel judul = new JLabel(
                     "NUMBER PUZZLE GAME",
                     SwingConstants.CENTER
             );
 
             judul.setFont(
-        new Font("Arial", Font.BOLD, 28)
+                    new Font("Arial", Font.BOLD, 28)
             );
+
             judul.setForeground(WARNA_TEKST);
+
             judul.setBorder(
-                    BorderFactory.createEmptyBorder(20, 10, 10, 10)
+                    BorderFactory.createEmptyBorder(
+                            20, 10, 10, 10
+                    )
             );
 
             labelWaktu = new JLabel(
@@ -299,8 +316,9 @@ jendela.add(panelUtama);
             );
 
             labelWaktu.setFont(
-        new Font("Arial", Font.BOLD, 20)
+                    new Font("Arial", Font.BOLD, 20)
             );
+
             labelWaktu.setForeground(WARNA_BIRU);
 
             JPanel panelAtas = new JPanel(
@@ -312,15 +330,20 @@ jendela.add(panelUtama);
             panelAtas.add(labelWaktu);
 
             panelGame.add(
-        panelAtas,
-        BorderLayout.NORTH
-);
+                    panelAtas,
+                    BorderLayout.NORTH
+            );
+
+            // =====================================
             // PAPAN PUZZLE
+            // =====================================
+
             JPanel panelPapan = new JPanel(
                     new GridLayout(4, 4, 5, 5)
             );
 
             panelPapan.setBackground(WARNA_BACKGROUND);
+
             panelPapan.setBorder(
                     BorderFactory.createEmptyBorder(
                             15, 15, 15, 15
@@ -376,15 +399,20 @@ jendela.add(panelUtama);
             }
 
             panelGame.add(
-        panelPapan,
-        BorderLayout.CENTER
-);
-            // PANEL TOMBOL
-            JPanel panelTombol = new JPanel(
-        new BorderLayout(5, 5)
-        );
+                    panelPapan,
+                    BorderLayout.CENTER
+            );
 
-        panelTombol.setBackground(WARNA_PANEL);
+            // =====================================
+            // PANEL TOMBOL
+            // =====================================
+
+            JPanel panelTombol = new JPanel(
+                    new BorderLayout(5, 5)
+            );
+
+            panelTombol.setBackground(WARNA_PANEL);
+
             pilihanLevel = new JComboBox<>(
                     new String[]{
                         "Mudah",
@@ -392,38 +420,47 @@ jendela.add(panelUtama);
                         "Sulit"
                     }
             );
-            // DESAIN PILIHAN LEVEL
-                pilihanLevel.setFont(
-                        new Font("Arial", Font.BOLD, 14)
-                );
 
-                pilihanLevel.setForeground(WARNA_TEKST);
-                pilihanLevel.setBackground(WARNA_PANEL);
-                pilihanLevel.setBorder(
-                        BorderFactory.createEmptyBorder(5, 5, 5, 5)
-                );
-                    pilihanLevel.addActionListener(e -> {
+            pilihanLevel.setFont(
+                    new Font("Arial", Font.BOLD, 14)
+            );
 
-            String pilihan =
-                    (String) pilihanLevel.getSelectedItem();
+            pilihanLevel.setForeground(WARNA_TEKST);
+            pilihanLevel.setBackground(WARNA_PANEL);
 
-            switch (pilihan) {
+            pilihanLevel.setBorder(
+                    BorderFactory.createEmptyBorder(
+                            5, 5, 5, 5
+                    )
+            );
 
-                case "Mudah":
-                    levelAktif = LevelKesulitan.mudah();
-                    break;
+            pilihanLevel.addActionListener(e -> {
 
-                case "Sedang":
-                    levelAktif = LevelKesulitan.sedang();
-                    break;
+                String pilihan =
+                        (String) pilihanLevel.getSelectedItem();
 
-                case "Sulit":
-                    levelAktif = LevelKesulitan.sulit();
-                    break;
-            }
-});
-                    
-            JButton tombolAcak = new JButton("Acak");
+                if (pilihan == null) {
+                    return;
+                }
+
+                switch (pilihan) {
+
+                    case "Mudah":
+                        levelAktif = LevelKesulitan.mudah();
+                        break;
+
+                    case "Sedang":
+                        levelAktif = LevelKesulitan.sedang();
+                        break;
+
+                    case "Sulit":
+                        levelAktif = LevelKesulitan.sulit();
+                        break;
+                }
+            });
+
+            JButton tombolAcak =
+                    new JButton("Acak");
 
             JButton tombolUlang =
                     new JButton("Mulai Ulang");
@@ -433,28 +470,41 @@ jendela.add(panelUtama);
 
             JButton tombolMuat =
                     new JButton("Muat");
-            // TOMBOL KEMBALI KE PILIHAN LEVEL
-JButton tombolKembali =
-        new JButton("KEMBALI");
-            // DESAIN TOMBOL MODERN
+
+            JButton tombolKembali =
+                    new JButton("KEMBALI");
+
+            // DESAIN TOMBOL
             JButton[] daftarTombol = {
-    tombolAcak,
-    tombolUlang,
-    tombolSimpan,
-    tombolMuat,
-    tombolKembali
-};
-            for (JButton tombol : daftarTombol) {
-                tombol.setFont(new Font("Arial", Font.BOLD, 14));
-                tombol.setForeground(WARNA_TEKST);
-                tombol.setBackground(WARNA_BIRU);
-                tombol.setFocusPainted(false);
-                tombol.setBorderPainted(false);
-                tombol.setOpaque(true);
+                tombolAcak,
+                tombolUlang,
+                tombolSimpan,
+                tombolMuat,
+                tombolKembali
+            };
+
+            for (JButton tombolDesain : daftarTombol) {
+
+                tombolDesain.setFont(
+                        new Font("Arial", Font.BOLD, 14)
+                );
+
+                tombolDesain.setForeground(WARNA_TEKST);
+                tombolDesain.setBackground(WARNA_BIRU);
+                tombolDesain.setFocusPainted(false);
+                tombolDesain.setBorderPainted(false);
+                tombolDesain.setOpaque(true);
             }
 
+            // =====================================
             // AKSI TOMBOL ACAK
+            // =====================================
+
             tombolAcak.addActionListener(e -> {
+
+                if (timer != null) {
+                    timer.stop();
+                }
 
                 permainanBerakhir = false;
 
@@ -469,12 +519,20 @@ JButton tombolKembali =
                         skor
                 );
 
+                // TIMER DIATUR ULANG SEBELUM PAPAN DIPERBARUI
                 mulaiTimer();
                 perbaruiPapan();
             });
 
+            // =====================================
             // AKSI TOMBOL MULAI ULANG
+            // =====================================
+
             tombolUlang.addActionListener(e -> {
+
+                if (timer != null) {
+                    timer.stop();
+                }
 
                 permainanBerakhir = false;
 
@@ -491,16 +549,23 @@ JButton tombolKembali =
                         skor
                 );
 
+                // TIMER DIATUR ULANG SEBELUM PAPAN DIPERBARUI
                 mulaiTimer();
                 perbaruiPapan();
             });
 
+            // =====================================
             // AKSI TOMBOL SIMPAN
+            // =====================================
+
             tombolSimpan.addActionListener(e -> {
 
                 if (!permainanBerakhir) {
+
                     simpanPermainan();
+
                 } else {
+
                     JOptionPane.showMessageDialog(
                             jendela,
                             "Permainan sudah berakhir."
@@ -508,55 +573,80 @@ JButton tombolKembali =
                 }
             });
 
+            // =====================================
             // AKSI TOMBOL MUAT
+            // =====================================
+
             tombolMuat.addActionListener(e -> {
                 muatPermainan();
             });
+
+            // =====================================
             // AKSI TOMBOL KEMBALI
-tombolKembali.addActionListener(e -> {
+            // =====================================
 
-    // MENGHENTIKAN TIMER SEMENTARA
-    if (timer != null) {
-        timer.stop();
-    }
+            tombolKembali.addActionListener(e -> {
 
-    // KEMBALI KE HALAMAN PILIH LEVEL
-    pengaturTampilan.show(
-            panelUtama,
-            HALAMAN_LEVEL
-    );
-});
+                // HENTIKAN TIMER PERMAINAN
+                if (timer != null) {
+                    timer.stop();
+                    timer = null;
+                }
+
+                // TANDAI PERMAINAN SEBAGAI TIDAK AKTIF
+                permainanBerakhir = true;
+
+                // KEMBALI KE HALAMAN PILIH LEVEL
+                pengaturTampilan.show(
+                        panelUtama,
+                        HALAMAN_LEVEL
+                );
+            });
+
+            // =====================================
+            // LABEL LANGKAH DAN SKOR
+            // =====================================
+
             labelLangkah = new JLabel(
                     "Jumlah langkah: 0"
             );
-            labelSkor = new JLabel("Skor: 10000");
 
-        labelSkor.setFont(
-                new Font("Arial", Font.BOLD, 16)
-        );
-
-        labelSkor.setForeground(WARNA_BIRU);
-            labelLangkah.setFont(
-        new Font("Arial", Font.BOLD, 16)
+            labelSkor = new JLabel(
+                    "Skor: 10000"
             );
+
+            labelSkor.setFont(
+                    new Font("Arial", Font.BOLD, 16)
+            );
+
+            labelSkor.setForeground(WARNA_BIRU);
+
+            labelLangkah.setFont(
+                    new Font("Arial", Font.BOLD, 16)
+            );
+
             labelLangkah.setForeground(WARNA_TEKST);
-            
+
             // PANEL AKSI
-        JPanel panelAksi = new JPanel(
-                new GridLayout(1, 5, 8, 0)
-        );
+            JPanel panelAksi = new JPanel(
+                    new GridLayout(1, 5, 8, 0)
+            );
 
-        panelAksi.setBackground(WARNA_PANEL);
+            panelAksi.setBackground(WARNA_PANEL);
 
-        panelAksi.add(tombolAcak);
-        panelAksi.add(tombolUlang);
-        panelAksi.add(tombolSimpan);
-        panelAksi.add(tombolMuat);
-        panelAksi.add(tombolKembali);
-        
+            panelAksi.add(tombolAcak);
+            panelAksi.add(tombolUlang);
+            panelAksi.add(tombolSimpan);
+            panelAksi.add(tombolMuat);
+            panelAksi.add(tombolKembali);
+
             // PANEL INFORMASI
             JPanel panelInformasi = new JPanel(
-                    new FlowLayout(FlowLayout.CENTER, 20, 5)
+                    new FlowLayout(
+                            FlowLayout.CENTER,
+                            20,
+                            5
+                    )
             );
 
             panelInformasi.setBackground(WARNA_PANEL);
@@ -564,74 +654,118 @@ tombolKembali.addActionListener(e -> {
             panelInformasi.add(labelLangkah);
             panelInformasi.add(labelSkor);
 
-       
             // SUSUN PANEL
-panelTombol.add(panelInformasi, BorderLayout.NORTH);
-panelTombol.add(panelAksi, BorderLayout.SOUTH);
+            panelTombol.add(
+                    panelInformasi,
+                    BorderLayout.NORTH
+            );
 
-panelGame.add(
-        panelTombol,
-        BorderLayout.SOUTH
-);
+            panelTombol.add(
+                    panelAksi,
+                    BorderLayout.SOUTH
+            );
 
+            panelGame.add(
+                    panelTombol,
+                    BorderLayout.SOUTH
+            );
+
+            // =====================================
             // AKSI TOMBOL MULAI PERMAINAN
-tombolMulai.addActionListener(e -> {
+            // =====================================
 
-    // MENENTUKAN LEVEL
-    if (levelMudah.isSelected()) {
-        levelAktif = LevelKesulitan.mudah();
+            tombolMulai.addActionListener(e -> {
 
-    } else if (levelSedang.isSelected()) {
-        levelAktif = LevelKesulitan.sedang();
+                // MENENTUKAN LEVEL YANG DIPILIH
+                if (levelMudah.isSelected()) {
 
-    } else if (levelSulit.isSelected()) {
-        levelAktif = LevelKesulitan.sulit();
-    }
+                    levelAktif = LevelKesulitan.mudah();
 
-    // MENGHENTIKAN TIMER LAMA
-    if (timer != null) {
-        timer.stop();
-    }
+                } else if (levelSedang.isSelected()) {
 
-    // MEMBUAT PERMAINAN BARU
-    papan = new PapanPuzzle();
+                    levelAktif = LevelKesulitan.sedang();
 
-    papan.acakPapan(
-            levelAktif.getJumlahAngkaAcak()
-    );
+                } else if (levelSulit.isSelected()) {
 
-    skor = new Skor();
+                    levelAktif = LevelKesulitan.sulit();
+                }
 
-    pengatur = new PengaturPermainan(
-            papan,
-            skor
-    );
+                // HENTIKAN TIMER LAMA
+                if (timer != null) {
+                    timer.stop();
+                }
 
-    // MEMPERBARUI COMBO BOX LEVEL
-    pilihanLevel.setSelectedItem(
-            levelAktif.getNamaLevel()
-    );
+                // RESET STATUS PERMAINAN
+                permainanBerakhir = false;
 
-    // MEMPERBARUI PAPAN
-    perbaruiPapan();
+                // MEMBUAT PAPAN BARU
+                papan = new PapanPuzzle();
 
-    // MEMULAI TIMER
-    mulaiTimer();
+                papan.acakPapan(
+                        levelAktif.getJumlahAngkaAcak()
+                );
 
-    // PINDAH KE HALAMAN GAME
-    pengaturTampilan.show(
-            panelUtama,
-            HALAMAN_GAME
-    );
-});
-// TAMPILKAN HALAMAN COVER
-pengaturTampilan.show(panelUtama, HALAMAN_COVER);
+                // MEMBUAT SKOR BARU
+                skor = new Skor();
 
-jendela.setVisible(true);
+                // MEMBUAT PENGATUR PERMAINAN BARU
+                pengatur = new PengaturPermainan(
+                        papan,
+                        skor
+                );
+
+                // MEMPERBARUI COMBO BOX LEVEL
+                pilihanLevel.setSelectedItem(
+                        levelAktif.getNamaLevel()
+                );
+
+                // PENTING:
+                // MULAI TIMER TERLEBIH DAHULU AGAR SISA WAKTU
+                // DIATUR ULANG SESUAI LEVEL YANG DIPILIH.
+                mulaiTimer();
+
+                // BARU MEMPERBARUI PAPAN
+                perbaruiPapan();
+
+                // MASUK KE HALAMAN GAME
+                pengaturTampilan.show(
+                        panelUtama,
+                        HALAMAN_GAME
+                );
+            });
+
+            // TAMPILKAN HALAMAN COVER
+            pengaturTampilan.show(
+                    panelUtama,
+                    HALAMAN_COVER
+            );
+
+            jendela.setVisible(true);
         });
     }
 
-    // TIMER PERMAINAN
+    // =====================================
+    // MENGHITUNG WAKTU BERMAIN
+    // =====================================
+
+    private static int hitungWaktuBermain() {
+
+        int waktuBermain =
+                levelAktif.getBatasWaktuDetik() - sisaWaktu;
+
+        return Math.max(
+                0,
+                Math.min(
+                        levelAktif.getBatasWaktuDetik(),
+                        waktuBermain
+                )
+        );
+    }
+
+    // =====================================
+    // TIMER PERMAINAN BARU
+    // =====================================
+
     private static void mulaiTimer() {
 
         if (timer != null) {
@@ -640,8 +774,8 @@ jendela.setVisible(true);
 
         permainanBerakhir = false;
 
-        sisaWaktu =
-                levelAktif.getBatasWaktuDetik();
+        // RESET WAKTU SESUAI LEVEL
+        sisaWaktu = levelAktif.getBatasWaktuDetik();
 
         perbaruiLabelWaktu();
 
@@ -655,21 +789,22 @@ jendela.setVisible(true);
             sisaWaktu--;
 
             skor.aturWaktu(
-        levelAktif.getBatasWaktuDetik()
-        - sisaWaktu
-);
+                    hitungWaktuBermain()
+            );
 
-        skor.hitungSkor();
+            skor.hitungSkor();
 
-        labelSkor.setText(
-                "Skor: " + skor.getNilaiAkhir()
-        );
+            labelSkor.setText(
+                    "Skor: " + skor.getNilaiAkhir()
+            );
 
-        perbaruiLabelWaktu();
+            perbaruiLabelWaktu();
 
             if (sisaWaktu <= 0) {
 
                 timer.stop();
+
+                sisaWaktu = 0;
 
                 permainanBerakhir = true;
 
@@ -683,7 +818,10 @@ jendela.setVisible(true);
         timer.start();
     }
 
-    // TIMER DARI SISA WAKTU YANG DIMUAT
+    // =====================================
+    // TIMER DARI PERMAINAN YANG DIMUAT
+    // =====================================
+
     private static void mulaiTimerDenganSisaWaktu() {
 
         if (timer != null) {
@@ -692,7 +830,10 @@ jendela.setVisible(true);
 
         if (sisaWaktu <= 0) {
 
+            sisaWaktu = 0;
             permainanBerakhir = true;
+
+            perbaruiLabelWaktu();
 
             JOptionPane.showMessageDialog(
                     null,
@@ -716,8 +857,13 @@ jendela.setVisible(true);
             sisaWaktu--;
 
             skor.aturWaktu(
-                    levelAktif.getBatasWaktuDetik()
-                    - sisaWaktu
+                    hitungWaktuBermain()
+            );
+
+            skor.hitungSkor();
+
+            labelSkor.setText(
+                    "Skor: " + skor.getNilaiAkhir()
             );
 
             perbaruiLabelWaktu();
@@ -725,6 +871,8 @@ jendela.setVisible(true);
             if (sisaWaktu <= 0) {
 
                 timer.stop();
+
+                sisaWaktu = 0;
 
                 permainanBerakhir = true;
 
@@ -738,7 +886,10 @@ jendela.setVisible(true);
         timer.start();
     }
 
-    // MEMPERBARUI TAMPILAN WAKTU
+    // =====================================
+    // MEMPERBARUI LABEL WAKTU
+    // =====================================
+
     private static void perbaruiLabelWaktu() {
 
         int menit = sisaWaktu / 60;
@@ -753,7 +904,10 @@ jendela.setVisible(true);
         );
     }
 
+    // =====================================
     // MEMPERBARUI PAPAN PUZZLE
+    // =====================================
+
     private static void perbaruiPapan() {
 
         for (int i = 0; i < 16; i++) {
@@ -767,12 +921,16 @@ jendela.setVisible(true);
             ).getNilai();
 
             if (nilai == 0) {
+
                 tombol[i].setText("");
                 tombol[i].setBackground(WARNA_KOSONG);
+
             } else {
+
                 tombol[i].setText(
                         String.valueOf(nilai)
                 );
+
                 tombol[i].setBackground(WARNA_UNGU);
             }
         }
@@ -781,8 +939,9 @@ jendela.setVisible(true);
                 "Jumlah langkah: "
                 + skor.getJumlahLangkah()
         );
+
         skor.aturWaktu(
-        levelAktif.getBatasWaktuDetik() - sisaWaktu
+                hitungWaktuBermain()
         );
 
         skor.hitungSkor();
@@ -791,16 +950,17 @@ jendela.setVisible(true);
                 "Skor: " + skor.getNilaiAkhir()
         );
     }
-    
 
+    // =====================================
     // MENYIMPAN PERMAINAN
+    // =====================================
+
     private static void simpanPermainan() {
 
         try {
 
             skor.aturWaktu(
-                    levelAktif.getBatasWaktuDetik()
-                    - sisaWaktu
+                    hitungWaktuBermain()
             );
 
             String data =
@@ -830,17 +990,22 @@ jendela.setVisible(true);
         }
     }
 
+    // =====================================
     // MEMUAT PERMAINAN
+    // =====================================
+
     private static void muatPermainan() {
 
         try {
 
-            String data =
-                    pengelolaSimpanan.muat(FILE_SIMPANAN);
+            String data = pengelolaSimpanan.muat(
+                    FILE_SIMPANAN
+            );
 
             String[] bagian = data.split(";", 5);
 
             if (bagian.length != 5) {
+
                 throw new IllegalArgumentException(
                         "Format data simpanan tidak valid."
                 );
@@ -886,6 +1051,7 @@ jendela.setVisible(true);
             }
 
             if (waktuBermain < 0) {
+
                 throw new IllegalArgumentException(
                         "Waktu bermain tidak valid."
                 );
@@ -908,6 +1074,7 @@ jendela.setVisible(true);
             // MENGHENTIKAN TIMER LAMA
             if (timer != null) {
                 timer.stop();
+                timer = null;
             }
 
             // MENGGANTI DATA PERMAINAN
